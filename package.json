@@ -1,0 +1,10 @@
+{
+  "name": "triasweb-incident-dashboard",
+  "version": "1.0.0",
+  "private": false,
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  }
+}

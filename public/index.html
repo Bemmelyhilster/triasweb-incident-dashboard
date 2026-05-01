@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TriasWeb Incidentanalyse</title>
+    <link rel="stylesheet" href="/styles.css?v=9" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="mark"><i></i><b></b><em></em></span>
+        <span>TRIASWEB</span>
+      </div>
+      <nav aria-label="Hoofdnavigatie">
+        <a>Melden</a>
+        <a class="active">Analyseren</a>
+        <a>Verbeteren</a>
+        <a>RI&amp;E</a>
+        <a>Beheren</a>
+      </nav>
+      <div class="avatar">B</div>
+    </header>
+
+    <main>
+      <section class="page-title">
+        <p>U bent hier: TriasWeb › Analyseren › Incidentdashboard</p>
+        <div>
+          <h1>AI-ondersteunde incidentanalyse</h1>
+          <button id="resetSelection" type="button">Alles tonen</button>
+        </div>
+      </section>
+
+      <section class="dashboard">
+        <aside class="panel metrics">
+          <div class="panel-head">
+            <h2>Overzicht</h2>
+            <span id="selectionBadge">Alle meldingen</span>
+          </div>
+          <div class="csv-upload">
+            <h3>CSV-bestand</h3>
+            <label class="upload-button">
+              <input id="csvUpload" type="file" accept=".csv,text/csv" />
+              <span>Nieuw bestand laden</span>
+            </label>
+            <p id="csvSource">Huidige export</p>
+          </div>
+          <div class="org-filter">
+            <h3>Organisatieniveau</h3>
+            <label>
+              <span>Klant</span>
+              <select id="filterKlant" data-org-field="Klant"></select>
+            </label>
+            <label>
+              <span>Organisatie</span>
+              <select id="filterOrganisatie" data-org-field="Organisatie"></select>
+            </label>
+            <label>
+              <span>Locatie</span>
+              <select id="filterLocatie" data-org-field="Locatie"></select>
+            </label>
+            <label>
+              <span>Afdeling</span>
+              <select id="filterAfdeling" data-org-field="Afdeling"></select>
+            </label>
+          </div>
+          <div class="kpis">
+            <button class="kpi" data-field="" data-value="">
+              <span>Totaal</span>
+              <strong id="kpiTotal">0</strong>
+            </button>
+            <button class="kpi" data-field="Schade" data-value="Ja">
+              <span>Met schade</span>
+              <strong id="kpiDamage">0</strong>
+            </button>
+            <button class="kpi" data-field="Kans op herhaling" data-value="De kans is best groot">
+              <span>Hoge herhaling</span>
+              <strong id="kpiRepeat">0</strong>
+            </button>
+          </div>
+
+          <div class="chart-block">
+            <h3>Type gebeurtenis</h3>
+            <div id="typeChart" class="bar-list"></div>
+          </div>
+          <div class="chart-block">
+            <h3>Dienstmoment</h3>
+            <div id="shiftChart" class="donut-card"></div>
+          </div>
+          <div class="chart-block">
+            <h3>Ernst</h3>
+            <div id="severityChart" class="donut-card"></div>
+          </div>
+          <div class="chart-block">
+            <h3>PRISMA oorzaakfactoren</h3>
+            <div id="prismaRadar" class="radar-card"></div>
+            <div id="prismaScores" class="prisma-list"></div>
+          </div>
+        </aside>
+
+        <section class="panel analysis">
+          <div class="panel-head">
+            <h2>AI-analyse selectie</h2>
+            <span id="recordCount">0 meldingen</span>
+          </div>
+          <p id="narrative" class="lead"></p>
+
+          <div class="split">
+            <div>
+              <h3>Kernoorzaken</h3>
+              <div id="rootCauses" class="insight-list"></div>
+            </div>
+            <div>
+              <h3>Oplossingsrichtingen</h3>
+              <div id="solutions" class="action-list"></div>
+            </div>
+          </div>
+
+          <div class="table-head">
+            <h3>Onderliggende meldingen</h3>
+            <input id="recordSearch" type="search" placeholder="Zoek in meldingen" />
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Code</th>
+                  <th>Type</th>
+                  <th>Datum</th>
+                  <th>Dienst</th>
+                  <th>Ernst</th>
+                  <th>Kans</th>
+                </tr>
+              </thead>
+              <tbody id="recordsTable"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <aside class="panel chat">
+          <div class="panel-head">
+            <h2>AI-kwaliteitsadviseur</h2>
+            <span>Data-chat</span>
+          </div>
+          <div id="chatLog" class="chat-log">
+            <div class="message assistant">
+              Stel een vraag over de meldingen. Bijvoorbeeld: "Wat zijn de oorzaken van medicatie-incidenten?" of
+              "Welke oplossing heeft de meeste prioriteit?"
+            </div>
+          </div>
+          <form id="chatForm" class="chat-form">
+            <textarea id="chatInput" rows="3" placeholder="Vraag door op de geselecteerde data"></textarea>
+            <button type="submit">Vraag AI</button>
+          </form>
+        </aside>
+      </section>
+    </main>
+
+    <script src="/app.js?v=9" type="module"></script>
+  </body>
+</html>
