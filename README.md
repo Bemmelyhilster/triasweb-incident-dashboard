@@ -24,11 +24,17 @@ Voor hosting heb je een Node.js host nodig, bijvoorbeeld Render, Railway, Fly.io
 
 ```text
 OPENAI_API_KEY=sk-proj-jouw-key
-OPENAI_MODEL=gpt-4.1-mini
+OPENAI_MODEL=gpt-5.4-mini
 PORT=4173
 ```
 
 Voor een publieke demo zonder OpenAI-key werkt de app ook met de lokale fallback-analyse.
+
+Voor installatie op een Windows Server staat een aparte technische rider in:
+
+```text
+TECHNISCHE_RIDER_WINDOWS_SERVER.md
+```
 
 ## OpenAI koppelen
 
@@ -42,7 +48,7 @@ Vul daarna je key in:
 
 ```text
 OPENAI_API_KEY=sk-proj-jouw-key
-OPENAI_MODEL=gpt-4.1-mini
+OPENAI_MODEL=gpt-5.4-mini
 ```
 
 Herstart vervolgens de server met `npm start`. De API-key blijft server-side en wordt niet naar de browser gestuurd.

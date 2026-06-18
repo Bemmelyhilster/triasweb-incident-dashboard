@@ -4,22 +4,13 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>TriasWeb Incidentanalyse</title>
-    <link rel="stylesheet" href="/styles.css?v=9" />
+    <link rel="stylesheet" href="/styles.css?v=35" />
   </head>
   <body>
     <header class="topbar">
       <div class="brand">
-        <span class="mark"><i></i><b></b><em></em></span>
-        <span>TRIASWEB</span>
+        <img src="/logo.svg" alt="TriasWeb" />
       </div>
-      <nav aria-label="Hoofdnavigatie">
-        <a>Melden</a>
-        <a class="active">Analyseren</a>
-        <a>Verbeteren</a>
-        <a>RI&amp;E</a>
-        <a>Beheren</a>
-      </nav>
-      <div class="avatar">B</div>
     </header>
 
     <main>
@@ -27,7 +18,10 @@
         <p>U bent hier: TriasWeb › Analyseren › Incidentdashboard</p>
         <div>
           <h1>AI-ondersteunde incidentanalyse</h1>
-          <button id="resetSelection" type="button">Alles tonen</button>
+          <div class="title-actions">
+            <button id="downloadPdf" type="button">Download PDF</button>
+            <button id="resetSelection" type="button">Alles tonen</button>
+          </div>
         </div>
       </section>
 
@@ -116,11 +110,18 @@
             </div>
           </div>
 
-          <div class="table-head">
+          <div class="source-tips-block">
+            <div class="table-head">
+              <h3>Aanvullende tips uit kennisbronnen</h3>
+            </div>
+            <div id="sourceTips" class="source-tip-list"></div>
+          </div>
+
+          <div class="table-head records-section">
             <h3>Onderliggende meldingen</h3>
             <input id="recordSearch" type="search" placeholder="Zoek in meldingen" />
           </div>
-          <div class="table-wrap">
+          <div class="table-wrap records-section">
             <table>
               <thead>
                 <tr>
@@ -139,8 +140,7 @@
 
         <aside class="panel chat">
           <div class="panel-head">
-            <h2>AI-kwaliteitsadviseur</h2>
-            <span>Data-chat</span>
+            <h2>AI-datachat</h2>
           </div>
           <div id="chatLog" class="chat-log">
             <div class="message assistant">
@@ -156,6 +156,20 @@
       </section>
     </main>
 
-    <script src="/app.js?v=9" type="module"></script>
+    <div id="recordModal" class="modal" aria-hidden="true">
+      <div class="modal-backdrop" data-close-modal></div>
+      <section class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <header class="modal-head">
+          <div>
+            <span id="modalMeta"></span>
+            <h2 id="modalTitle">Melding</h2>
+          </div>
+          <button type="button" class="modal-close" data-close-modal aria-label="Sluiten">×</button>
+        </header>
+        <div id="modalBody" class="modal-body"></div>
+      </section>
+    </div>
+
+    <script src="/app.js?v=35" type="module"></script>
   </body>
 </html>
